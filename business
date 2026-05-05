@@ -1,0 +1,102 @@
+import React, { useState } from 'react';
+import { View, Text, TextInput, TouchableOpacity, Alert, Image, StyleSheet } from 'react-native';
+
+/**
+ * MVP EVOLUCIONADO: Simulador de Inclusión Financiera
+ * Basado en feedback de usuarios y profesores para reducir el miedo al scam.
+ */
+
+const YapeSimulator = () => {
+  const [amount, setAmount] = useState('');
+  const [isSimulation, setIsSimulation] = useState(true);
+  const [badge, setBadge] = useState(null);
+
+  // 1. DETECCIÓN DE ERRORES COMUNES (Feedback: Evitar errores de digitación)
+  const validateAmount = (text) => {
+    setAmount(text);
+    if (parseFloat(text) > 500) { 
+      // Alerta inmediata sobre montos inusuales [cite: 29, 30]
+      Alert.alert(
+        "¡Cuidado con el monto!",
+        "Estás intentando enviar una cantidad muy alta. ¿Estás seguro de que no es un error? (Ej: 20.00 en vez de 2000)",
+        [{ text: "Corregir", style: "cancel" }]
+      );
+    }
+  };
+
+  // 2. ASISTENTE DE CONFIANZA Y PHISHING (Feedback: Análisis de capturas sospechosas)
+  const analyzeScreenshot = () => {
+    Alert.alert(
+      "Asistente de Seguridad",
+      "He analizado tu captura. Ese enlace de 'Sorteo' parece un fraude. Nunca hagas clic en links de mensajes desconocidos.", [cite: 34]
+    );
+  };
+
+  // 3. RETOS Y GAMIFICACIÓN (Feedback: Validar aprendizaje antes de la app real)
+  const handleTransfer = () => {
+    if (amount === "20") {
+      setBadge("Yape Expert 🏆");
+      Alert.alert(
+        "¡Reto Cumplido!",
+        "Has enviado 20 soles correctamente a Marco Antonio. ¡Has ganado la insignia Yape Expert!", [cite: 31]
+      );
+    } else {
+      Alert.alert("Inténtalo de nuevo", "El reto consiste en enviar exactamente 20 soles.");
+    }
+  };
+
+  return (
+    <View style={styles.container}>
+      {/* Encabezado con Energía y Claridad [cite: 53] */}
+      <Text style={styles.header}>Modo Simulador Seguro</Text>
+      <Text style={styles.subHeader}>Aprende sin miedo a perder tu dinero </Text>
+
+      {/* Interfaz Espejo para Memoria Muscle [cite: 29, 35] */}
+      <View style={styles.card}>
+        <Text>Enviar a: Marco Antonio</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="0.00"
+          keyboardType="numeric"
+          onChangeText={validateAmount}
+          value={amount}
+        />
+        
+        <TouchableOpacity style={styles.button} onPress={handleTransfer}>
+          <Text style={styles.buttonText}>Yapear (Simulación)</Text>
+        </TouchableOpacity>
+      </View>
+
+      {/* PIVOTE: Asistente de Dudas Naturales  */}
+      <View style={styles.assistantSection}>
+        <Text style={styles.infoText}>¿Dudas? Usa nuestro asistente:</Text>
+        <TouchableOpacity onPress={analyzeScreenshot} style={styles.secButton}>
+          <Text>📸 Analizar mensaje sospechoso</Text>
+        </TouchableOpacity>
+        
+        <TouchableOpacity style={styles.secButton} onPress={() => Alert.alert("Guía QR", "Para usar el QR, primero debes dar permiso a tu cámara. Esto es seguro y solo sirve para leer el código del negocio.")}>
+          <Text>❓ ¿Cómo uso el código QR?</Text> [cite: 30]
+        </TouchableOpacity>
+      </View>
+
+      {/* Reconocimiento [cite: 31] */}
+      {badge && <Text style={styles.badgeText}>{badge} obtenido</Text>}
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: { padding: 20, flex: 1, backgroundColor: '#f5f5f5' },
+  header: { fontSize: 24, fontWeight: 'bold', color: '#5e2d91', textAlign: 'center' },
+  subHeader: { fontSize: 14, color: '#666', marginBottom: 20, textAlign: 'center' },
+  card: { padding: 20, backgroundColor: '#fff', borderRadius: 10, elevation: 3 },
+  input: { borderBottomWidth: 1, fontSize: 30, marginVertical: 20, textAlign: 'center' },
+  button: { backgroundColor: '#00d1b2', padding: 15, borderRadius: 5, alignItems: 'center' },
+  buttonText: { color: '#fff', fontWeight: 'bold' },
+  assistantSection: { marginTop: 30, borderTopWidth: 1, paddingTop: 20 },
+  secButton: { padding: 10, backgroundColor: '#e0e0e0', marginVertical: 5, borderRadius: 5 },
+  infoText: { fontWeight: 'bold', marginBottom: 10 },
+  badgeText: { marginTop: 20, color: 'gold', fontWeight: 'bold', fontSize: 18, textAlign: 'center' }
+});
+
+export default YapeSimulator;
